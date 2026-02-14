@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Miriam ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(135deg,#ff6a88,#ff99ac);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow:hidden;
+}
+
+/* Canvas fuegos */
+#fireworks{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:10;
+}
+
+/* Sobre */
+.contenedor{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.sobre{
+    position:relative;
+    width:320px;
+    height:220px;
+    background:#ff4e8a;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.8s;
+}
+
+.solapa{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff2f6d;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transition:0.8s;
+    transform-origin: top;
+}
+
+.carta{
+    position:absolute;
+    width:90%;
+    height:90%;
+    background:white;
+    top:5%;
+    left:5%;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transform: translateY(100%);
+    transition:1s ease;
+}
+
+.abierto .solapa{ transform: rotateX(180deg); }
+.abierto .carta{ transform: translateY(-50vh); }
+
+.expandida{
+    position:fixed !important;
+    top:5% !important;
+    left:5% !important;
+    width:90% !important;
+    height:85% !important;
+    transform:none !important;
+    z-index:5;
+}
+
+.foto{
+    width:100%;
+    max-height:200px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.frase-final{
+    position:fixed;
+    bottom:120px;
+    width:100%;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    z-index:9;
+}
+
+.botones{
+    position:fixed;
+    bottom:40px;
+    width:100%;
+    text-align:center;
+    z-index:9;
+    display:none;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.si{ background:white; color:#ff4e8a; font-weight:bold; }
+.no{ background:#ff2f6d; color:white; position:relative; }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<audio id="musica" src="musica.mp3"></audio>
+
+<div class="contenedor">
+    <div class="sobre" onclick="abrirCarta()" id="sobre">
+        <div class="solapa"></div>
+        <div class="carta" id="carta">
+            <h2>Para Miriam 💖</h2>
+            <img src="foto.jpg" class="foto">
+            <p>Miriam… eres lo mejor que me ha pasado.</p>
+            <h3>Feliz San Valentín ❤️</h3>
+        </div>
+    </div>
+</div>
+
+<div class="frase-final" id="frase"></div>
+
+<div class="botones" id="botones">
+    <button class="si" onclick="acepto()">Sí, para siempre ❤️</button>
+    <button class="no" id="noBtn">No 😅</button>
+</div>
+
+<script>
+let musica = document.getElementById("musica");
+
+function abrirCarta(){
+    document.getElementById("sobre").classList.add("abierto");
+    setTimeout(()=>{
+        document.getElementById("carta").classList.add("expandida");
+    },800);
+    musica.play();
+    setTimeout(()=>{
+        escribirFrase("💍 Miriam… ¿Quieres seguir conmigo para siempre?");
+    },4000);
+}
+
+function escribirFrase(texto){
+    let frase = document.getElementById("frase");
+    let i = 0;
+    let intervalo = setInterval(function(){
+        frase.innerHTML += texto.charAt(i);
+        i++;
+        if(i >= texto.length){
+            clearInterval(intervalo);
+            iniciarFuegos();
+            document.getElementById("botones").style.display="block";
+        }
+    },70);
+}
+
+function acepto(){
+    alert("❤️ Sabía que dirías que sí 😘 Te amo Miriam ❤️");
+}
+
+/* Botón que se mueve */
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*80+"%";
+    noBtn.style.top=Math.random()*80+"%";
+});
+
+/* Fuegos artificiales simples */
+function iniciarFuegos(){
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    for(let i=0;i<20;i++){
+        setTimeout(()=>{
+            let x = Math.random()*canvas.width;
+            let y = Math.random()*canvas.height/2;
+            for(let j=0;j<60;j++){
+                ctx.beginPath();
+                ctx.arc(x,y,2,0,Math.PI*2);
+                ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+                ctx.fill();
+            }
+        }, i*200);
+    }
+}
+</script>
+
+</body>
+</html>
